@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Armeen Shehzad | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background-color: #F5F0E1; color: #3B2F2F; }
+
+    .typing {
+      border-right: 2px solid #D4AF37;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: typing 3s steps(30) infinite;
+    }
+    @keyframes typing { 0% { width: 0; } 50% { width: 100%; } 100% { width: 0; } }
+
+    .card:hover {
+      transform: translateY(-5px);
+      transition: 0.3s;
+      box-shadow: 0 10px 15px rgba(212,175,55,0.3);
+    }
+
+    nav { background-color: #FFF9F0; }
+    nav a:hover { color: #D4AF37; }
+    .btn { background-color: #8B5E3C; color: #F5F0E1; }
+    .btn:hover { background-color: #D4AF37; color: #3B2F2F; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="fixed w-full shadow p-4 z-50">
+  <ul class="flex justify-center space-x-8 text-lg font-medium">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME / ABOUT -->
+<section id="home" class="min-h-screen flex flex-col justify-center items-center bg-gradient-to-b from-[#F5F0E1] to-[#FFF9F0] text-center p-8">
+  <h1 class="text-5xl font-bold mb-4" style="font-family: 'Merriweather', serif;">Armeen Shehzad</h1>
+  <h2 class="text-2xl typing mb-6">Data Science | Software Engineering | Problem Solver</h2>
+  <p class="max-w-xl mb-6">I create interactive data solutions and software tools with a modern Arabian-inspired design. Passionate about machine learning, coding, and elegant tech experiences.</p>
+  <a href="#projects" class="btn px-6 py-3 rounded-lg font-bold transition">See My Work</a>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-20 px-8">
+  <h2 class="text-4xl font-bold text-center mb-12" style="font-family: 'Merriweather', serif;">Projects</h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Project Card 1 -->
+    <div class="card bg-[#FFF9F0] p-6 rounded-lg shadow">
+      <h3 class="text-xl font-semibold mb-2">Feature Scaling ML Study</h3>
+      <p class="mb-2">Applied SVM & KNN on physiological datasets to evaluate scaling impact on model performance.</p>
+      <p class="text-gray-600 mb-2"><strong>Tools:</strong> Python, scikit-learn, Matplotlib</p>
+      <a href="#" class="text-[#8B5E3C] hover:underline">View GitHub</a>
+    </div>
+    <!-- Project Card 2 -->
+    <div class="card bg-[#FFF9F0] p-6 rounded-lg shadow">
+      <h3 class="text-xl font-semibold mb-2">Predictive Maintenance Simulation</h3>
+      <p class="mb-2">Developed a fault detection model for industrial equipment, improving prediction accuracy by 15%.</p>
+      <p class="text-gray-600 mb-2"><strong>Tools:</strong> Python, Pandas, Anomaly Detection</p>
+      <a href="#" class="text-[#8B5E3C] hover:underline">View GitHub</a>
+    </div>
+    <!-- Project Card 3 -->
+    <div class="card bg-[#FFF9F0] p-6 rounded-lg shadow">
+      <h3 class="text-xl font-semibold mb-2">Energy Dashboard</h3>
+      <p class="mb-2">Built an interactive dashboard to monitor energy consumption trends using open datasets.</p>
+      <p class="text-gray-600 mb-2"><strong>Tools:</strong> Python, Plotly, Streamlit</p>
+      <a href="#" class="text-[#8B5E3C] hover:underline">View Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-20 px-8 bg-[#FFF9F0]">
+  <h2 class="text-4xl font-bold text-center mb-12" style="font-family: 'Merriweather', serif;">Skills</h2>
+  <div class="max-w-3xl mx-auto">
+    <canvas id="skillsChart"></canvas>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 px-8 text-center">
+  <h2 class="text-4xl font-bold mb-6" style="font-family: 'Merriweather', serif;">Contact Me</h2>
+  <p class="mb-6">Email: <a href="mailto:youremail@example.com" class="text-[#8B5E3C] hover:underline">youremail@example.com</a></p>
+  <p class="mb-6">LinkedIn: <a href="https://linkedin.com/in/armeenshehzad" class="text-[#8B5E3C] hover:underline">linkedin.com/in/armeenshehzad</a></p>
+  <a href="CV.pdf" class="btn px-6 py-3 rounded-lg font-bold hover:bg-[#D4AF37] transition">Download CV</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#3B2F2F] text-white text-center py-6">
+  &copy; 2025 Armeen Shehzad. All rights reserved.
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+const ctx = document.getElementById('skillsChart').getContext('2d');
+const skillsChart = new Chart(ctx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Python', 'Machine Learning', 'Data Analysis', 'Software Engineering', 'Git'],
+    datasets: [{
+      label: 'Skills',
+      data: [90, 85, 80, 75, 70],
+      backgroundColor: [
+        '#8B5E3C',
+        '#D4AF37',
+        '#F5F0E1',
+        '#3B2F2F',
+        '#BFA67A'
+      ],
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'bottom' } }
+  }
+});
+</script>
+
+</body>
+</html>
